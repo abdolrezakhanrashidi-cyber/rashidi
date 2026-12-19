@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یادبود دیجیتال مرحوم عبدالرضا خان رشیدی</title>
+    <!-- فونت فارسی وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* متغیرهای رنگ و طراحی */
+        :root {
+            --bg-void: #030B10;
+            --bg-emerald-deep: #071D22;
+            --bg-emerald-mid: #09262B;
+            --bg-midnight: #050F17;
+            --card-bg: rgba(8, 22, 29, 0.72);
+            --card-inner: rgba(4, 14, 19, 0.68);
+            --gold: #D4AF37;
+            --gold-bright: #F7E7A9;
+            --gold-soft: rgba(212, 175, 55, 0.22);
+            --gold-deep: #9E7B1C;
+            --text-main: #F7F7F5;
+            --text-muted: #B2C3CC;
+            --border-gold: rgba(212, 175, 55, 0.34);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* پس‌زمینه اصلی اتمسفریک و عمیق */
+        body {
+            background: linear-gradient(165deg, var(--bg-void) 0%, var(--bg-emerald-deep) 35%, var(--bg-emerald-mid) 68%, var(--bg-midnight) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.8;
+            padding-bottom: 64px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* لایه هاله‌های نور طلایی و زمردی در پس‌زمینه */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.42;
+            animation: floatGlow 16s ease-in-out infinite alternate;
+        }
+
+        .glow-orb-1 {
+            width: 520px;
+            height: 520px;
+            top: -140px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.30) 0%, rgba(212, 175, 55, 0) 70%);
+        }
+
+        .glow-orb-2 {
+            width: 440px;
+            height: 440px;
+            top: 22%;
+            right: -120px;
+            background: radial-gradient(circle, rgba(16, 110, 98, 0.38) 0%, rgba(16, 110, 98, 0) 72%);
+            animation-delay: -5s;
+        }
+
+        .glow-orb-3 {
+            width: 480px;
+            height: 480px;
+            bottom: -140px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, rgba(10, 46, 56, 0.25) 45%, rgba(0, 0, 0, 0) 75%);
+            animation-delay: -10s;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(24px) scale(1.06); }
+        }
+
+        /* نقش‌مایه هندسی اسلیمی/ستاره‌ای بسیار ظریف */
+        .pattern-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.9'%3E%3Cpath d='M40 0L49.5 23.5L73 14L63.5 37.5L80 40L63.5 42.5L73 66L49.5 56.5L40 80L30.5 56.5L7 66L16.5 42.5L0 40L16.5 37.5L7 14L30.5 23.5Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Ccircle cx='40' cy='40' r='22' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 96px 96px;
+        }
+
+        /* بوم ذرات نور طلایی معلق */
+        #particlesCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* کانتینر اصلی */
+        .container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* نوار بالایی صلوات‌شمار (چسبان با شیشه مات) */
+        .top-salavat-bar {
+            background: linear-gradient(135deg, rgba(7, 29, 34, 0.88), rgba(3, 11, 16, 0.90));
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 22px;
+            padding: 14px 18px 16px;
+            margin-bottom: 22px;
+            text-align: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(247, 231, 169, 0.25), inset 0 0 22px rgba(212, 175, 55, 0.08);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .salavat-dedication {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            margin-bottom: 3px;
+            letter-spacing: 0.1px;
+        }
+
+        .salavat-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 11px;
+            font-weight: 400;
+        }
+
+        .salavat-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .salavat-count-box {
+            background: rgba(212, 175, 55, 0.10);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 14px;
+            padding: 6px 18px;
+            min-width: 120px;
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .salavat-number {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            line-height: 1.2;
+        }
+
+        .salavat-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .btn-salavat {
+            flex: 1;
+            background: linear-gradient(135deg, #F0D26C, #C89B2B, #A67C1A);
+            color: #040E13;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 18px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-salavat:hover {
+            filter: brightness(1.07);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.42);
+        }
+
+        .btn-salavat:active {
+            transform: scale(0.96);
+        }
+
+        /* افکت موج طلایی هنگام ثبت صلوات */
+        @keyframes pulseGold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+            100% { box-shadow: 0 0 0 18px rgba(212, 175, 55, 0); }
+        }
+        .pulse-once {
+            animation: pulseGold 0.55s ease-out;
+        }
+
+        /* کارت اصلی صفحه اول (Glassmorphism فاخر) */
+        .hero-card {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 58%),
+                linear-gradient(175deg, rgba(11, 34, 41, 0.78), rgba(5, 15, 22, 0.86));
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 30px;
+            padding: 38px 22px 34px;
+            text-align: center;
+            margin-bottom: 22px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                0 24px 55px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(247, 231, 169, 0.22),
+                inset 0 0 36px rgba(212, 175, 55, 0.05);
+        }
+
+        /* کادرهای گوشه طلایی */
+        .hero-card::before,
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            border-color: var(--gold);
+            border-style: solid;
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
+        .hero-card::before {
+            top: 15px;
+            right: 15px;
+            border-width: 2px 2px 0 0;
+            border-top-right-radius: 12px;
+        }
+
+        .hero-card::after {
+            bottom: 15px;
+            left: 15px;
+            border-width: 0 0 2px 2px;
+            border-bottom-left-radius: 12px;
+        }
+
+        .bismillah-badge {
+            display: inline-block;
+            color: var(--gold-bright);
+            font-size: 0.98rem;
+            font-weight: 500;
+            padding: 6px 20px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.10);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+        }
+
+        /* هاله و قاب دایره‌ای تصویر مرحوم */
+        .portrait-halo {
+            position: relative;
+            width: 204px;
+            height: 204px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portrait-halo::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(212, 175, 55, 0.52);
+            box-shadow: 0 0 42px rgba(212, 175, 55, 0.24);
+            animation: slowSpin 38s linear infinite;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .portrait-frame {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep), var(--gold));
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+            position: relative;
+            z-index: 1;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #092025;
+            display: block;
+        }
+
+        .deceased-name {
+            font-size: 2.05rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFF5C8, #D4AF37, #F5E29C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .deceased-subtitle {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 14px auto 18px;
+            max-width: 260px;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .gold-divider span {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .poem-quote {
+            font-size: 1rem;
+            color: var(--gold-bright);
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-right: 3px solid var(--gold);
+            border-left: 3px solid var(--gold);
+            padding: 13px 22px;
+            border-radius: 16px;
+            display: inline-block;
+            line-height: 2.05;
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.2);
+        }
+
+        /* منوی ۵ تب‌دار */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: rgba(7, 23, 29, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-gold);
+            color: var(--text-muted);
+            padding: 12px 6px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            color: var(--gold-bright);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.26), rgba(9, 38, 43, 0.92));
+            color: var(--gold-bright);
+            border-color: var(--gold);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.20), inset 0 1px 0 rgba(247, 231, 169, 0.22);
+        }
+
+        /* کارت محتوای تب‌ها */
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-gold);
+            border-radius: 26px;
+            padding: 26px 20px;
+            animation: fadeIn 0.32s ease;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(247, 231, 169, 0.16);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: var(--gold-bright);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+            text-align: center;
+        }
+
+        /* بخش خانواده و یادبود */
+        .family-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .family-box {
+            background: var(--card-inner);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 16px;
+            padding: 15px 18px;
+            transition: border-color 0.2s ease;
+        }
+
+        .family-box:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .family-label {
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .family-names {
+            color: var(--text-main);
+            font-size: 0.98rem;
+            font-weight: 500;
+        }
+
+        /* بخش قرائت فاتحه */
+        .fatiha-card {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.11), transparent 62%),
+                var(--card-inner);
+            border: 1px solid rgba(212, 175, 55, 0.30);
+            border-radius: 18px;
+            padding: 20px 18px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .fatiha-surah-title {
+            color: var(--gold);
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .fatiha-arabic {
+            font-size: 1.18rem;
+            line-height: 2.38;
+            color: #FFF9E6;
+            font-weight: 500;
+        }
+
+        .fatiha-action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding: 16px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.30);
+            border-radius: 16px;
+        }
+
+        .fatiha-counter {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        .fatiha-counter span {
+            color: var(--gold);
+            font-size: 1.38rem;
+            margin: 0 4px;
+        }
+
+        .btn-fatiha {
+            background: linear-gradient(135deg, #F0D26C, #B08820);
+            color: #040E13;
+            border: none;
+            border-radius: 13px;
+            padding: 11px 24px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.32);
+            transition: transform 0.12s ease;
+        }
+
+        .btn-fatiha:active {
+            transform: scale(0.96);
+        }
+
+        /* بخش زیارت عاشورا */
+        .audio-player-box {
+            background: rgba(4, 14, 19, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .audio-player-box audio {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 30px;
+            outline: none;
+        }
+
+        .ziarat-text-container {
+            max-height: 460px;
+            overflow-y: auto;
+            background: var(--card-inner);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            line-height: 2.35;
+            font-size: 1.05rem;
+            color: #f8f6f0;
+        }
+
+        .ziarat-text-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .ziarat-text-container::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.42);
+            border-radius: 10px;
+        }
+
+        .ziarat-line {
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.18);
+        }
+
+        .ziarat-highlight {
+            color: var(--gold-bright);
+            font-weight: 700;
+            background: rgba(212, 175, 55, 0.11);
+            border-radius: 10px;
+            padding: 6px 12px;
+            display: inline-block;
+            margin: 6px 0;
+        }
+
+        /* بخش رمزدار ویدیو خانواده */
+        .lock-screen {
+            text-align: center;
+            padding: 28px 16px;
+        }
+
+        .lock-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .pin-input {
+            background: rgba(4, 14, 19, 0.92);
+            border: 1.5px solid var(--gold);
+            border-radius: 13px;
+            color: var(--gold-bright);
+            font-size: 1.55rem;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 8px;
+            width: 190px;
+            padding: 10px;
+            margin: 14px auto;
+            display: block;
+            outline: none;
+        }
+
+        .pin-input:focus {
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-unlock {
+            background: linear-gradient(135deg, #F0D26C, #B08820);
+            color: #040E13;
+            border: none;
+            border-radius: 13px;
+            padding: 11px 30px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+        }
+
+        .error-msg {
+            color: #FF8A8A;
+            font-size: 0.86rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .video-wrapper {
+            display: none;
+            text-align: center;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            border-radius: 16px;
+            border: 1.5px solid var(--gold);
+            background: #000;
+            margin-top: 12px;
+        }
+
+        /* دفتر دلنوشته */
+        .message-box textarea,
+        .message-box input {
+            width: 100%;
+            background: rgba(4, 14, 19, 0.84);
+            border: 1px solid var(--border-gold);
+            border-radius: 13px;
+            color: var(--text-main);
+            padding: 11px 14px;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .message-box textarea:focus,
+        .message-box input:focus {
+            border-color: var(--gold);
+        }
+
+        .message-box textarea {
+            min-height: 96px;
+            resize: vertical;
+        }
+
+        .btn-send {
+            width: 100%;
+            background: linear-gradient(135deg, #F0D26C, #B08820);
+            color: #040E13;
+            border: none;
+            border-radius: 13px;
+            padding: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+        }
+
+        .saved-notes {
+            margin-top: 18px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .note-item {
+            background: var(--card-inner);
+            border-right: 3px solid var(--gold);
+            border-radius: 12px;
+            padding: 13px 15px;
+            font-size: 0.92rem;
+        }
+
+        .note-author {
+            color: var(--gold-bright);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-top: 34px;
+            opacity: 0.88;
+        }
+
+        /* سازگاری با نمایشگرهای کوچک */
+        @media (max-width: 560px) {
+            .nav-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-tabs .tab-btn:last-child {
+                grid-column: span 2;
+            }
+            .deceased-name {
+                font-size: 1.62rem;
+            }
+            .portrait-halo {
+                width: 178px;
+                height: 178px;
+            }
+            .portrait-frame {
+                width: 158px;
+                height: 158px;
+            }
+        }
+
+        /* احترام به تنظیمات کاهش انیمیشن کاربر */
+        @media (prefers-reduced-motion: reduce) {
+            .glow-orb,
+            .portrait-halo::before,
+            .tab-content {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- لایه‌های پس‌زمینه روحانی و مجلل -->
+<div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+</div>
+<div class="pattern-overlay" aria-hidden="true"></div>
+<canvas id="particlesCanvas" aria-hidden="true"></canvas>
+
+<div class="container">
+
+    <!-- نوار صلوات‌شمار چسبان -->
+    <div class="top-salavat-bar">
+        <div class="salavat-dedication">هدیه به روح مرحوم عبدالرضا خان رشیدی</div>
+        <div class="salavat-title">اللّهُمَّ صَلِّ عَلَی مُحَمَّدٍ وَ آلِ مُحَمَّدٍ وَ عَجِّلْ فَرَجَهُمْ</div>
+        <div class="salavat-controls">
+            <div class="salavat-count-box">
+                <div class="salavat-number" id="salavatCount">۰</div>
+                <div class="salavat-label">صلوات هدیه‌شده</div>
+            </div>
+            <button class="btn-salavat" id="salavatBtn" onclick="addSalavat()">فرستادن صلوات</button>
+        </div>
+    </div>
+
+    <!-- کارت اصلی مرحوم -->
+    <div class="hero-card">
+        <div class="bismillah-badge">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
+        <div class="portrait-halo">
+            <div class="portrait-frame">
+                <img
+                    id="portraitImg"
+                    src="portrait.jpg"
+                    alt="مرحوم عبدالرضا خان رشیدی"
+                    onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%2250%25%22 cy=%2238%25%22 r=%2265%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23133940%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23040E13%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%22200%22 height=%22200%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%22100%22 cy=%2276%22 r=%2230%22 fill=%22%23D4AF37%22 fill-opacity=%220.28%22/%3E%3Cpath d=%22M46 168c0-28 24-48 54-48s54 20 54 48%22 fill=%22%23D4AF37%22 fill-opacity=%220.22%22/%3E%3Ctext x=%22100%22 y=%22186%22 text-anchor=%22middle%22 fill=%22%23F7E7A9%22 font-family=%22sans-serif%22 font-size=%2212%22 opacity=%220.85%22%3E%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%B6%D8%A7 %D8%AE%D8%A7%D9%86 %D8%B1%D8%B4%DB%8C%D8%AF%DB%8C%3C/text%3E%3C/svg%3E';"
+                >
+            </div>
+        </div>
+        <h1 class="deceased-name">مرحوم عبدالرضا خان رشیدی</h1>
+        <div class="deceased-subtitle">از طایفه محترم چواری روستای سیکه‌وند • فرزند مرحوم علی‌اکبرخان رشیدی</div>
+        <div class="gold-divider"><span></span>✦<span></span></div>
+        <div class="poem-quote">
+            پدرم دیده به سویت نگران است هنوز<br>
+            غم ندیدن تو بار گران است هنوز
+        </div>
+    </div>
+
+    <!-- منوی ناوبری ۵ تب‌دار -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="openTab('family', this)">خانواده و یادبود</button>
+        <button class="tab-btn" onclick="openTab('fatiha', this)">قرائت فاتحه</button>
+        <button class="tab-btn" onclick="openTab('ziarat', this)">زیارت عاشورا</button>
+        <button class="tab-btn" onclick="openTab('video', this)">سخن با خانواده</button>
+        <button class="tab-btn" onclick="openTab('notes', this)">دفتر دلنوشته</button>
+    </div>
+
+    <!-- تب ۱: خانواده و یادبود -->
+    <div id="family" class="tab-content active">
+        <h2 class="section-title">خانواده و بازماندگان گرامی</h2>
+        <div class="family-grid">
+            <div class="family-box">
+                <div class="family-label">دختران گرامی</div>
+                <div class="family-names">سرکار خانم فرشته رشیدی و سرکار خانم مژگان رشیدی</div>
+            </div>
+            <div class="family-box">
+                <div class="family-label">فرزند مرحوم</div>
+                <div class="family-names">علی‌اکبرخان رشیدی</div>
+            </div>
+            <div class="family-box">
+                <div class="family-label">برادران گرامی</div>
+                <div class="family-names">آقایان مرتضی، غلامرضا، اردشیر، شکرالله، سیاوش، روح‌الله، جلال و سعید رشیدی</div>
+            </div>
+            <div class="family-box">
+                <div class="family-label">پدر خانم گرامی</div>
+                <div class="family-names">جناب آقای امین لطیفیان</div>
+            </div>
+            <div class="family-box">
+                <div class="family-label">خاندان و طایفه</div>
+                <div class="family-names">طایفه محترم چواری، روستای سیکه‌وند و تمامی بستگان</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب ۲: قرائت فاتحه -->
+    <div id="fatiha" class="tab-content">
+        <h2 class="section-title">قرائت فاتحه هدیه به روح مرحوم</h2>
+
+        <div class="fatiha-card">
+            <div class="fatiha-surah-title">سوره مبارکه حمد (۱ مرتبه)</div>
+            <div class="fatiha-arabic">
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ<br>
+                الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿١﴾ الرَّحْمَنِ الرَّحِيمِ ﴿٢﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٣﴾<br>
+                إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٤﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٥﴾<br>
+                صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٦﴾
+            </div>
+        </div>
+
+        <div class="fatiha-card">
+            <div class="fatiha-surah-title">سوره مبارکه توحید (۳ مرتبه)</div>
+            <div class="fatiha-arabic">
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ<br>
+                قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾<br>
+                لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾
+            </div>
+        </div>
+
+        <div class="fatiha-action-bar">
+            <div class="fatiha-counter">تعداد فاتحه‌های قرائت‌شده: <span id="fatihaCount">۰</span></div>
+            <button class="btn-fatiha" id="fatihaBtn" onclick="addFatiha()">فاتحه خواندم</button>
+        </div>
+    </div>
+
+    <!-- تب ۳: زیارت عاشورا با صوت و متن -->
+    <div id="ziarat" class="tab-content">
+        <h2 class="section-title">زیارت عاشورا (همراه با صوت)</h2>
+
+        <div class="audio-player-box">
+            <div style="color: var(--gold-bright); font-size: 0.9rem; font-weight: 700;">
+                برای قرائت و هم‌نوایی با متن، دکمه پخش را بزنید
+            </div>
+            <audio id="ziaratAudio" controls preload="metadata">
+                <source src="ziarat.mp3" type="audio/mpeg">
+                مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
+            </audio>
+        </div>
+
+        <div class="ziarat-text-container" id="ziaratText">
+            <div class="ziarat-line">
+                <span class="ziarat-highlight">اَلسَّلامُ عَلَيْكَ يا اَبا عَبْدِاللَّهِ</span><br>
+                اَلسَّلامُ عَلَيْكَ يَا بْنَ رَسُولِ اللَّهِ، اَلسَّلامُ عَلَيْكَ يا خِيَرَةَ اللَّهِ وَابْنَ خِيَرَتِهِ، اَلسَّلامُ عَلَيْكَ يَا بْنَ اَميرِ الْمُؤْمِنينَ وَابْنَ سَيِّدِ الْوَصِيّينَ، اَلسَّلامُ عَلَيْكَ يَا بْنَ فاطِمَةَ سَيِّدَةِ نِساءِ الْعالَمينَ
+            </div>
+            <div class="ziarat-line">
+                اَلسَّلامُ عَلَيْكَ يا ثارَ اللَّهِ وَابْنَ ثارِهِ وَالْوِتْرَ الْمَوْتُورَ، اَلسَّلامُ عَلَيْكَ وَعَلَى الاَْرْواحِ الَّتى حَلَّتْ بِفِنائِكَ، عَلَيْكُمْ مِنّى جَميعاً سَلامُ اللَّهِ اَبَداً ما بَقيتُ وَبَقِىَ اللَّيْلُ وَالنَّهارُ
+            </div>
+            <div class="ziarat-line">
+                <span class="ziarat-highlight">يا اَبا عَبْدِاللَّهِ</span><br>
+                لَقَدْ عَظُمَتِ الرَّزِيَّةُ، وَجَلَّتْ وَعَظُمَتِ الْمُصيبَةُ بِكَ عَلَيْنا وَعَلى جَميعِ اَهْلِ الاِْسْلامِ، وَجَلَّتْ وَعَظُمَتْ مُصيبَتُكَ فِى السَّماواتِ عَلى جَميعِ اَهْلِ السَّماواتِ
+            </div>
+            <div class="ziarat-line">
+                فَلَعَنَ اللَّهُ اُمَّةً اَسَّسَتْ اَساسَ الظُّلْمِ وَالْجَوْرِ عَلَيْكُمْ اَهْلَ الْبَيْتِ، وَلَعَنَ اللَّهُ اُمَّةً دَفَعَتْكُمْ عَنْ مَقامِكُمْ، وَاَزالَتْكُمْ عَنْ مَراتِبِكُمُ الَّتى رَتَّبَكُمُ اللَّهُ فيها، وَلَعَنَ اللَّهُ اُمَّةً قَتَلَتْكُمْ، وَلَعَنَ اللَّهُ الْمُمَهِّدينَ لَهُمْ بِالتَّمْكينِ مِنْ قِتالِكُمْ، بَرِئْتُ اِلَى اللَّهِ وَاِلَيْكُمْ مِنْهُمْ وَمِنْ اَشْياعِهِمْ وَاَتْباعِهِمْ وَاَوْلِيائِهِمْ
+            </div>
+            <div class="ziarat-line">
+                <span class="ziarat-highlight">يا اَبا عَبْدِاللَّهِ</span><br>
+                اِنّى سِلْمٌ لِمَنْ سالَمَكُمْ، وَحَرْبٌ لِمَنْ حارَبَكُمْ اِلى يَوْمِ الْقِيامَةِ، وَلَعَنَ اللَّهُ آلَ زِيادٍ وَآلَ مَرْوانَ، وَلَعَنَ اللَّهُ بَنى اُمَيَّةَ قاطِبَةً، وَلَعَنَ اللَّهُ ابْنَ مَرْجانَةَ، وَلَعَنَ اللَّهُ عُمَرَ بْنَ سَعْدٍ، وَلَعَنَ اللَّهُ شِمْراً، وَلَعَنَ اللَّهُ اُمَّةً اَسْرَجَتْ وَاَلْجَمَتْ وَتَنَقَّبَتْ لِقِتالِكَ
+            </div>
+            <div class="ziarat-line">
+                بِاَبى اَنْتَ وَاُمّى، لَقَدْ عَظُمَ مُصابى بِكَ، فَاَسْأَلُ اللَّهَ الَّذى اَكْرَمَ مَقامَكَ وَاَكْرَمَنى بِكَ، اَنْ يَرْزُقَنى طَلَبَ ثارِكَ مَعَ اِمامٍ مَنْصُورٍ مِنْ اَهْلِ بَيْتِ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ
+            </div>
+            <div class="ziarat-line">
+                <span class="ziarat-highlight">اَللَّهُمَّ اجْعَلْنى عِنْدَكَ وَجيهاً بِالْحُسَيْنِ عَلَيْهِ السَّلامُ فِى الدُّنْيا وَالاْخِرَةِ</span>
+            </div>
+            <div class="ziarat-line">
+                يا اَبا عَبْدِاللَّهِ، اِنّى اَتَقَرَّبُ اِلَى اللَّهِ، وَاِلى رَسُولِهِ، وَاِلى اَميرِ الْمُؤْمِنينَ، وَاِلى فاطِمَةَ، وَاِلَى الْحَسَنِ، وَاِلَيْكَ بِمُوالاتِكَ، وَبِالْبَراءَةِ مِمَّنْ اَسَّسَ اَساسَ ذلِكَ، وَبَنى عَلَيْهِ بُنْيانَهُ، وَجَرى فى ظُلْمِهِ وَجَوْرِهِ عَلَيْكُمْ وَعلى اَشْياعِكُمْ، بَرِئْتُ اِلَى اللَّهِ وَاِلَيْكُمْ مِنْهُمْ، وَاَتَقَرَّبُ اِلَى اللَّهِ ثُمَّ اِلَيْكُمْ بِمُوالاتِكُمْ وَمُوالاةِ وَلِيِّكُمْ، وَبِالْبَراءَةِ مِنْ اَعْدائِكُمْ وَالنّاصِبينَ لَكُمُ الْحَرْبَ، وَبِالْبَراءَةِ مِنْ اَشْياعِهِمْ وَاَتْباعِهِمْ
+            </div>
+            <div class="ziarat-line">
+                اَللَّهُمَّ اِنّى اَتَقَرَّبُ اِلَيْكَ فى هذَا الْيَوْمِ وَفى مَوْقِفى هذا وَاَيّامِ حَياتى، بِالْبَراءَةِ مِنْهُمْ وَاللَّعْنَةِ عَلَيْهِمْ، وَبِالْمُوالاةِ لِنَبِيِّكَ وَآلِ نَبِيِّكَ عَلَيْهِ وَعَلَيْهِمُ السَّلامُ
+            </div>
+            <div class="ziarat-line">
+                <span class="ziarat-highlight">اَللَّهُمَّ الْعَنْ اَوَّلَ ظالِمٍ ظَلَمَ حَقَّ مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَآخِرَ تابِعٍ لَهُ عَلى ذلِكَ</span><br>
+                اَللَّهُمَّ الْعَنِ الْعِصابَةَ الَّتى جاهَدَتِ الْحُسَيْنَ، وَشايَعَتْ وَبايَعَتْ وَتابَعَتْ عَلى قَتْلِهِ، اَللَّهُمَّ الْعَنْهُمْ جَميعاً
+            </div>
+            <div class="ziarat-line">
+                <span class="ziarat-highlight">اَلسَّلامُ عَلَيْكَ يا اَبا عَبْدِاللَّهِ</span>، وَعَلَى الاَْرْواحِ الَّتى حَلَّتْ بِفِنائِكَ، عَلَيْكَ مِنّى سَلامُ اللَّهِ اَبَداً ما بَقيتُ وَبَقِىَ اللَّيْلُ وَالنَّهارُ، وَلا جَعَلَهُ اللَّهُ آخِرَ الْعَهْدِ مِنّى لِزِيارَتِكُمْ
+            </div>
+            <div class="ziarat-line">
+                <span class="ziarat-highlight">اَلسَّلامُ عَلَى الْحُسَيْنِ، وَعَلى عَلِىِّ بْنِ الْحُسَيْنِ، وَعَلى اَوْلادِ الْحُسَيْنِ، وَعَلى اَصْحابِ الْحُسَيْنِ</span>
+            </div>
+            <div class="ziarat-line">
+                اَللَّهُمَّ خُصَّ اَنْتَ اَوَّلَ ظالِمٍ بِاللَّعْنِ مِنّى، وَابْدَأْ بِهِ اَوَّلاً ثُمَّ الثّانِىَ وَالثّالِثَ وَالرّابِعَ، اَللَّهُمَّ الْعَنْ يَزيدَ خامِساً، وَالْعَنْ عُبَيْدَ اللَّهِ بْنَ زِيادٍ وَابْنَ مَرْجانَةَ وَعُمَرَ بْنَ سَعْدٍ وَشِمْراً وَآلَ اَبى سُفْيانَ وَآلَ زِيادٍ وَآلَ مَرْوانَ اِلى يَوْمِ الْقِيامَةِ
+            </div>
+            <div class="ziarat-line">
+                <span class="ziarat-highlight">(سجده)</span><br>
+                اَللَّهُمَّ لَكَ الْحَمْدُ حَمْدَ الشّاكِرينَ لَكَ عَلى مُصابِهِمْ، اَلْحَمْدُ لِلَّهِ عَلى عَظيمِ رَزِيَّتى، اَللَّهُمَّ ارْزُقْنى شَفاعَةَ الْحُسَيْنِ يَوْمَ الْوُرُودِ، وَثَبِّتْ لى قَدَمَ صِدْقٍ عِنْدَكَ مَعَ الْحُسَيْنِ وَاَصْحابِ الْحُسَيْنِ الَّذينَ بَذَلُوا مُهَجَهُمْ دُونَ الْحُسَيْنِ عَلَيْهِ السَّلامُ
+            </div>
+        </div>
+    </div>
+
+    <!-- تب ۴: ویدیو سخن با خانواده (رمزدار: 1700) -->
+    <div id="video" class="tab-content">
+        <h2 class="section-title">سخن و ویدیو ویژه خانواده</h2>
+
+        <div id="videoLock" class="lock-screen">
+            <div class="lock-icon">🔒</div>
+            <p style="color: var(--gold-bright); font-size: 0.95rem;">
+                این بخش اختصاصی خانواده مرحوم است.<br>
+                لطفاً برای مشاهده ویدیو، رمز عبور ۴ رقمی را وارد نمایید.
+            </p>
+            <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••">
+            <button class="btn-unlock" onclick="checkPin()">تأیید و ورود</button>
+            <div id="pinError" class="error-msg">رمز وارد شده نادرست است. دوباره تلاش کنید.</div>
+        </div>
+
+        <div id="videoContent" class="video-wrapper">
+            <div style="color: var(--gold-bright); font-size: 0.95rem; font-weight: 700;">
+                یاد و خاطره پدر گرامی همواره در دل‌های ما جاودان است
+            </div>
+            <video id="familyVideo" controls playsinline preload="metadata" poster="portrait.jpg">
+                <source src="family-video.mp4" type="video/mp4">
+                <source src="family-video.mov" type="video/quicktime">
+                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+            </video>
+            <div id="videoErrorBox" style="display:none; margin-top:12px; padding:12px; border-radius:12px; background:rgba(255,107,107,0.12); border:1px solid rgba(255,107,107,0.45); color:#ffb3b3; font-size:0.88rem; line-height:1.7;"></div>
+        </div>
+    </div>
+
+    <!-- تب ۵: دفتر دلنوشته -->
+    <div id="notes" class="tab-content">
+        <h2 class="section-title">دفتر دلنوشته و فاتحه</h2>
+        <div class="message-box">
+            <input type="text" id="noteAuthor" placeholder="نام شما (اختیاری)">
+            <textarea id="noteText" placeholder="دلنوشته یا فاتحه‌ای به روح مرحوم عبدالرضا خان رشیدی تقدیم کنید..."></textarea>
+            <button class="btn-send" onclick="saveNote()">ثبت دلنوشته</button>
+        </div>
+        <div class="saved-notes" id="notesList"></div>
+    </div>
+
+    <footer>
+        یادبود دیجیتال دائمی مرحوم عبدالرضا خان رشیدی<br>
+        روحشان شاد و یادشان گرامی باد
+    </footer>
+
+</div>
+
+<script>
+    // ۱. صلوات‌شمار با ذخیره در localStorage
+    let salavat = parseInt(localStorage.getItem('rashidi_salavat') || '0', 10);
+    document.getElementById('salavatCount').textContent = salavat.toLocaleString('fa-IR');
+
+    function addSalavat() {
+        salavat++;
+        localStorage.setItem('rashidi_salavat', salavat);
+        document.getElementById('salavatCount').textContent = salavat.toLocaleString('fa-IR');
+
+        const btn = document.getElementById('salavatBtn');
+        btn.classList.remove('pulse-once');
+        void btn.offsetWidth;
+        btn.classList.add('pulse-once');
+
+        if (navigator.vibrate) navigator.vibrate(25);
+    }
+
+    // ۲. شمارشگر فاتحه با ذخیره در localStorage
+    let fatiha = parseInt(localStorage.getItem('rashidi_fatiha') || '0', 10);
+    document.getElementById('fatihaCount').textContent = fatiha.toLocaleString('fa-IR');
+
+    function addFatiha() {
+        fatiha++;
+        localStorage.setItem('rashidi_fatiha', fatiha);
+        document.getElementById('fatihaCount').textContent = fatiha.toLocaleString('fa-IR');
+
+        const btn = document.getElementById('fatihaBtn');
+        btn.classList.remove('pulse-once');
+        void btn.offsetWidth;
+        btn.classList.add('pulse-once');
+
+        if (navigator.vibrate) navigator.vibrate(30);
+    }
+
+    // ۳. تغییر تب‌ها
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // ۴. بررسی رمز 1700 برای ویدیو خانواده
+    function checkPin() {
+        const pin = document.getElementById('pinInput').value.trim();
+        const err = document.getElementById('pinError');
+        if (pin === '1700') {
+            err.style.display = 'none';
+            document.getElementById('videoLock').style.display = 'none';
+            document.getElementById('videoContent').style.display = 'block';
+        } else {
+            err.style.display = 'block';
+        }
+    }
+
+    document.getElementById('pinInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') checkPin();
+    });
+
+    // ۵. دفتر دلنوشته
+    function escapeHtml(str) {
+        return str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function loadNotes() {
+        const notes = JSON.parse(localStorage.getItem('rashidi_notes') || '[]');
+        const list = document.getElementById('notesList');
+        if (notes.length === 0) {
+            list.innerHTML = '<div style="text-align:center; color:#B2C3CC; font-size:0.85rem;">هنوز دلنوشته‌ای ثبت نشده است.</div>';
+            return;
+        }
+        list.innerHTML = notes.map(n => `
+            <div class="note-item">
+                <div class="note-author">${escapeHtml(n.author)}</div>
+                <div>${escapeHtml(n.text)}</div>
+            </div>
+        `).join('');
+    }
+
+    function saveNote() {
+        const author = document.getElementById('noteAuthor').value.trim() || 'یک دوستدار';
+        const text = document.getElementById('noteText').value.trim();
+        if (!text) return;
+        const notes = JSON.parse(localStorage.getItem('rashidi_notes') || '[]');
+        notes.unshift({ author, text });
+        localStorage.setItem('rashidi_notes', JSON.stringify(notes));
+        document.getElementById('noteText').value = '';
+        loadNotes();
+    }
+
+    loadNotes();
+
+    // ۶. نمایش پیام خطای دوستانه برای ویدیو در صورت بارگذاری نشدن
+    const familyVideo = document.getElementById('familyVideo');
+    const videoErrorBox = document.getElementById('videoErrorBox');
+    if (familyVideo && videoErrorBox) {
+        familyVideo.addEventListener('error', function () {
+            const err = familyVideo.error;
+            let msg = 'ویدیو در این مرورگر قابل پخش نیست. احتمالاً فایل در گیت‌هاب با نام/پسوند دیگری آپلود شده یا کدک MOV (آیفون) در مرورگر شما پشتیبانی نمی‌شود؛ بهترین راه تبدیل آن به MP4 (H.264) است.';
+            if (err && err.code === 4) {
+                msg = 'فرمت یا کدک ویدیو (معمولاً MOV آیفون) در این مرورگر پشتیبانی نمی‌شود یا فایل پیدا نشد. فایل را به MP4 (H.264) تبدیل و با نام family-video.mp4 آپلود کنید.';
+            }
+            videoErrorBox.textContent = msg;
+            videoErrorBox.style.display = 'block';
+        }, true);
+    }
+
+    // ۷. انیمیشن سبک و آرام ذرات طلایی معلق در پس‌زمینه
+    (function initParticles() {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        const canvas = document.getElementById('particlesCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const count = 34;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticle() {
+            return {
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.8 + 0.5,
+                speedY: Math.random() * 0.35 + 0.12,
+                speedX: (Math.random() - 0.5) * 0.18,
+                alpha: Math.random() * 0.5 + 0.15,
+                pulseSpeed: Math.random() * 0.015 + 0.005,
+                phase: Math.random() * Math.PI * 2
+            };
+        }
+
+        function init() {
+            resize();
+            particles = Array.from({ length: count }, createParticle);
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.y -= p.speedY;
+                p.x += p.speedX;
+                p.phase += p.pulseSpeed;
+
+                if (p.y < -10) {
+                    p.y = canvas.height + 10;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+
+                const currentAlpha = Math.max(0.06, Math.min(0.68, p.alpha + Math.sin(p.phase) * 0.18));
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(247, 231, 169, ${currentAlpha})`;
+                ctx.shadowColor = 'rgba(212, 175, 55, 0.55)';
+                ctx.shadowBlur = 8;
+                ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        init();
+        draw();
+    })();
+</script>
+</body>
+</html>
